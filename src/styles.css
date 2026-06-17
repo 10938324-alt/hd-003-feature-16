@@ -129,6 +129,107 @@ textarea {
   color: #65756c;
 }
 
+.trend-panel {
+  border: 1px solid #dbe5dd;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 20px;
+  margin: 0 0 18px;
+}
+
+.trend-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.trend-card {
+  border: 1px solid #e4ece6;
+  border-radius: 8px;
+  background: #fbfcfb;
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.trend-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.trend-label {
+  color: #4d5f55;
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.trend-total {
+  color: #1d6f4c;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.trend-chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  align-items: end;
+  height: 120px;
+}
+
+.bar-wrapper {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  height: 100%;
+}
+
+.bar {
+  width: 100%;
+  max-width: 24px;
+  border-radius: 4px 4px 2px 2px;
+  min-height: 4px;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  transition: height 0.2s ease;
+  align-self: end;
+}
+
+.bar-requests {
+  background: linear-gradient(180deg, #2f8f68, #247a54);
+}
+
+.bar-sitters {
+  background: linear-gradient(180deg, #5b9bd5, #4a89c4);
+}
+
+.bar-orders {
+  background: linear-gradient(180deg, #ed7d31, #d96b23);
+}
+
+.bar-reviews {
+  background: linear-gradient(180deg, #a569bd, #8e44ad);
+}
+
+.bar-value {
+  font-size: 10px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1;
+  padding: 2px 0;
+}
+
+.bar-label {
+  font-size: 10px;
+  color: #708078;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .two-column,
 .workbench {
   display: grid;
@@ -603,6 +704,10 @@ textarea {
   .workbench {
     grid-template-columns: 1fr;
   }
+
+  .trend-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 760px) {
@@ -618,6 +723,7 @@ textarea {
   }
 
   .stats-strip,
+  .trend-grid,
   .form-grid,
   .filter-row,
   .meta-grid {

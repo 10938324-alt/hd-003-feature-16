@@ -33,6 +33,7 @@ export function createSitter(payload) {
     free: Boolean(payload.free),
     bio: payload.bio.trim(),
     photo: payload.photo,
+    createdAt: today(),
     orderCount: 0,
     ownerReviews: [],
     ownerCounterReviews: [],
@@ -139,4 +140,64 @@ function serviceMatchesPet(service, petType) {
   }
 
   return service !== '只遛狗';
+}
+
+function getLastSevenDays() {
+  const days = [];
+  const today = new Date();
+  for (let i = 6; i >= 0; i--) {
+    const date = new Date(today);
+    date.setDate(today.getDate() - i);
+    days.push(date.toISOString().slice(0, 10));
+  }
+  return days;
+}
+
+function countByDate(items, dateField, resetAt) {
+  const counts = {};
+  for (const item of items) {
+    const date = item[dateField];
+    if (!date || date < resetAt) {
+      continue;
+    }
+    counts[date] = (counts[date] ?? 0) + 1;
+  }
+  return counts;
+}
+
+export function calculateTrendData(state, resetAt) {
+  const days = getLastSevenDays();
+  const effectiveResetAt = resetAt ?? days[0];
+
+  const requestCounts = countByDate(state.requests, 'createdAt', effectiveResetAt);
+  const sitterCounts = countByDate(state.sitters, 'createdAt', effectiveResetAt);
+
+  const allReviews = state.sitters.flatMap((sitter) => sitter.ownerReviews);
+  const allCounterReviews = state.sitters.flatMap((sitter) => sitter.ownerCounterReviews);
+
+  const orderCounts = countByDate(allReviews, 'date', effectiveResetAt);
+  const reviewCounts = {};
+
+  for (const review of allReviews) {
+    const date = review.date;
+    if (!date || date < effectiveResetAt) {
+      continue;
+    }
+    reviewCounts[date] = (reviewCounts[date] ?? 0) + 1;
+  }
+  for (const review of allCounterReviews) {
+    const date = review.date;
+    if (!date || date < effectiveResetAt) {
+      continue;
+    }
+    reviewCounts[date] = (reviewCounts[date] ?? 0) + 1;
+  }
+
+  return days.map((date) => ({
+    date,
+    newRequests: requestCounts[date] ?? 0,
+    newSitters: sitterCounts[date] ?? 0,
+    completedOrders: orderCounts[date] ?? 0,
+    reviewSubmissions: reviewCounts[date] ?? 0,
+  }));
 }

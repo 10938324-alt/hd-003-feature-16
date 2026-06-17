@@ -9,6 +9,7 @@ export const seedSitters = [
     free: false,
     bio: '养狗 6 年，熟悉中小型犬出门牵引和基础安抚，工作日晚间可接单。',
     photo: '',
+    createdAt: '2026-05-10',
     orderCount: 18,
     ownerReviews: [
       {
@@ -46,6 +47,7 @@ export const seedSitters = [
     free: false,
     bio: '家里有独立宠物活动区，可接猫咪和小型犬，节假日需提前预约。',
     photo: '',
+    createdAt: '2026-05-05',
     orderCount: 26,
     ownerReviews: [
       {
@@ -75,6 +77,7 @@ export const seedSitters = [
     free: true,
     bio: '自由职业者，时间弹性大，偏好照看猫咪，也可帮助清理猫砂和换水。',
     photo: '',
+    createdAt: '2026-05-15',
     orderCount: 12,
     ownerReviews: [
       {

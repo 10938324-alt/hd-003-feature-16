@@ -28,6 +28,8 @@
       </div>
     </section>
 
+    <TrendPanel :trend-data="trendData" />
+
     <section class="two-column">
       <RequestForm @create="addRequest" />
       <SitterForm @create="addSitter" />
@@ -63,14 +65,16 @@ import SitterDetail from './components/SitterDetail.vue';
 import SitterFilters from './components/SitterFilters.vue';
 import SitterForm from './components/SitterForm.vue';
 import SitterList from './components/SitterList.vue';
+import TrendPanel from './components/TrendPanel.vue';
 import {
   addOwnerCounterReview,
   addOwnerReview,
+  calculateTrendData,
   filterSitters,
   positiveRate,
   selectSitterForRequest,
 } from './services/petShareService';
-import { loadState, resetState, saveState } from './services/storage';
+import { getResetTimestamp, loadState, resetState, saveState } from './services/storage';
 
 const state = reactive(loadState());
 const selectedSitterId = ref(state.sitters[0]?.id ?? '');
@@ -87,6 +91,7 @@ const platformPositiveRate = computed(() => {
   const reviews = state.sitters.flatMap((sitter) => sitter.ownerReviews);
   return positiveRate(reviews);
 });
+const trendData = computed(() => calculateTrendData(state, getResetTimestamp()));
 
 watch(
   state,
